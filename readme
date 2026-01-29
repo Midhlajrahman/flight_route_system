@@ -1,0 +1,86 @@
+# Flight Route System - Technical Assessment
+
+A Django web application demonstrating full-stack development skills through a flight route management system.
+
+## 🎯 Technical Skills Demonstrated
+
+- **Backend**: Python/Django, REST APIs, Database Design
+- **Frontend**: HTML/CSS, Bootstrap 5, Responsive Design
+- **Database**: SQLite/PostgreSQL, ORM, Migrations
+- **Algorithms**: Graph Traversal, Recursive Path Finding
+- **DevOps**: Environment Configuration, Deployment Ready
+
+## 🚀 Quick Setup
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Setup database
+python manage.py makemigrations
+python manage.py migrate
+
+# Run application
+python manage.py runserver
+# Visit: http://127.0.0.1:8000
+```
+
+## 🏗️ Project Structure
+
+```
+flight_route_system/
+├── core/              # Main Django app
+│   ├── models.py     # Database models
+│   ├── views.py      # Business logic
+│   ├── forms.py      # Form validation
+│   └── urls.py       # URL routing
+├── templates/        # HTML templates
+├── manage.py         # Django utility
+└── requirements.txt  # Dependencies
+```
+
+## 🧠 Key Features
+
+### Database Model
+```python
+class AirportNode(models.Model):
+    code = models.CharField(max_length=10, unique=True)
+    name = models.CharField(max_length=180)
+    duration = models.PositiveIntegerField(default=0)
+    left = models.ForeignKey('self', on_delete=models.SET_NULL, 
+                            null=True, blank=True)
+    right = models.ForeignKey('self', on_delete=models.SET_NULL, 
+                             null=True, blank=True)
+```
+
+### Core Functionality
+- **Airport Registration**: Add nodes with unique codes
+- **Path Traversal**: Find terminal nodes via recursive algorithm
+- **Route Analytics**: Longest/shortest path calculations
+- **Web Interface**: Responsive dashboard with form validation
+
+## 🛠️ Development Commands
+
+```bash
+python manage.py runserver      # Start server
+python manage.py migrate        # Database migrations
+python manage.py createsuperuser # Admin access
+python manage.py test           # Run tests
+```
+
+## 🔧 Configuration
+
+Environment variables in `.env`:
+- `SECRET_KEY`: Django security key
+- `DEBUG`: Development mode
+- Database settings (SQLite default)
+
+## 📊 Technologies Used
+
+- **Framework**: Django 6.0.1
+- **Database**: SQLite (development)
+- **Frontend**: Bootstrap 5
+- **Python**: 3.8+
+
+---
+*Technical assessment demonstrating full-stack web development proficiency*
